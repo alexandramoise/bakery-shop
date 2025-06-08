@@ -1,0 +1,15 @@
+<div class="product-card">
+  <img [src]="imageUrl()" alt="{{ product.name }}" />
+  <h3>{{ product.name }}</h3>
+  <p>{{ product.description }}</p>
+  <p><strong>{{ product.price }} RON</strong></p>
+
+  @if (userRole?.toLowerCase() === 'customer') {
+    <div class="quantity-selector">
+      <button (click)="decrease()">-</button>
+      <span>{{ quantity() }}</span>
+      <button (click)="increase()">+</button>
+    </div>
+    <button [disabled]="quantity() === 0" (click)="addToCart()">Adaugă în coș</button>
+  }
+</div>

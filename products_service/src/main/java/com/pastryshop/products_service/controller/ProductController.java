@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/products")
+@CrossOrigin(originPatterns = "http://localhost:[*]")
 public class ProductController {
 
     private final ProductService productService;

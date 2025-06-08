@@ -42,5 +42,13 @@ public class UserService {
     public Optional<User> findById(Long id) {
         return userRepo.findById(id);
     }
+
+    public String getUserRole(String email) {
+        return userRepo.findByUsername(email).get().getRole().toString();
+    }
+
+    public Long getUserId(String email) {
+        return userRepo.findByUsername(email).get().getId();
+    }
 }
 

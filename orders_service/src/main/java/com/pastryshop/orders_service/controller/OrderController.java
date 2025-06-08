@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/orders")
+@CrossOrigin(originPatterns = "http://localhost:[*]")
 public class OrderController {
     private final OrderService service;
 
@@ -19,6 +20,11 @@ public class OrderController {
     @PostMapping
     public OrderResponse createOrder(@RequestBody OrderRequest request) {
         return service.placeOrder(request);
+    }
+
+    @GetMapping("/{userId}")
+    public List<OrderResponse> getCustomerOrders(@PathVariable Long userId) {
+        return service.getCustomerOrders(userId);
     }
 
     @GetMapping

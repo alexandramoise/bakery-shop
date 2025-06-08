@@ -1,0 +1,15 @@
+<nav class="navbar">
+  <!-- Stânga: logo -->
+  <div class="navbar-left">
+    <a routerLink="/" class="logo">Cofetăria Noastră</a>
+  </div>
+
+  <!-- Dreapta: butoane -->
+  <div class="navbar-right">
+    <a routerLink="/products" class="nav-link"> <i class="fa-solid fa-cake-candles"></i> Produse</a>
+    <a *ngIf="role" routerLink="/orders" class="nav-link"> <i class="fa-solid fa-store"></i> Comenzi</a>
+    <a *ngIf="role === 'CUSTOMER'" routerLink="/cart" class="nav-link"> <i class="fa-solid fa-cart-shopping"></i> Coș</a>
+    <a *ngIf="role" routerLink="/logout" class="nav-link"> <i class="fa-solid fa-user"></i> Logout</a>
+    <a *ngIf="role == null" routerLink="/login" class="nav-link"> <i class="fa-solid fa-user"></i> Login </a>
+  </div>
+</nav>

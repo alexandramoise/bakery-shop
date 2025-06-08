@@ -1,0 +1,49 @@
+<div class="login-container">
+  <h2>Înregistrare</h2>
+  <form #registerForm="ngForm" (ngSubmit)="register()">
+    <input type="text" placeholder="Username" [(ngModel)]="username" name="username"
+           required #usernameController="ngModel" />
+    @if(registerForm.submitted && usernameController.errors) {
+      <div class="error">
+        Nu ați completat câmpul pentru username
+      </div>
+    }
+
+    <div style="position: relative;">
+      <input [type]="passwordVisible ? 'text' : 'password'" placeholder="Parolă" [(ngModel)]="password" name="password"
+             required #passwordController="ngModel" style="padding-right: 40px;" />
+      <span class="toggle-password" (click)="togglePasswordVisibility()">
+        <i [class]="passwordVisible ? 'fa fa-eye-slash' : 'fa fa-eye'"></i>
+      </span>
+    </div>
+    @if(registerForm.submitted && passwordController.errors) {
+      <div class="error">
+        Nu ați completat câmpul pentru parolă
+      </div>
+    }
+
+    <div style="position: relative;">
+      <input [type]="confirmPasswordVisible ? 'text' : 'password'" placeholder="Confirmare parolă" [(ngModel)]="confirmPassword" name="confirmPassword"
+             required #confirmPasswordController="ngModel" style="padding-right: 40px;" />
+      <span class="toggle-password" (click)="toggleConfirmPasswordVisibility()">
+        <i [class]="confirmPasswordVisible ? 'fa fa-eye-slash' : 'fa fa-eye'"></i>
+      </span>
+    </div>
+    @if(registerForm.submitted && confirmPasswordController.errors) {
+      <div class="error">
+        Nu ați completat câmpul pentru confirmarea parolei
+      </div>
+    }
+
+    @if(registerForm.submitted && password != confirmPassword) {
+      <div class="error">
+        Parolele nu se potrivesc.
+      </div>
+    }
+
+    <button type="submit">Înregistrare</button>
+
+    <p class="error"> {{error}} </p>
+    <p class="success"> {{success}} </p>
+  </form>
+</div>

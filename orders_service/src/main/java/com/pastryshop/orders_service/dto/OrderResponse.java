@@ -11,6 +11,7 @@ import java.util.List;
 public class OrderResponse {
     public Long orderId;
     public Long userId;
+    public String userName;
     public LocalDateTime orderDate;
     public Double totalPrice;
     public List<OrderItemResponseDTO> items;

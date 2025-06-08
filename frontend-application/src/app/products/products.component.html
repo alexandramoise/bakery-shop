@@ -1,0 +1,10 @@
+<app-navbar (roleChanged)="onRoleChange($event)"></app-navbar>
+
+<div class="products-grid">
+  @for (product of products(); track product.id) {
+    <app-product-card
+      [product]="product"
+      [userRole]="userRole">
+    </app-product-card>
+  }
+</div>

@@ -66,6 +66,7 @@ public class OrderService {
         OrderResponse response = new OrderResponse();
         response.orderId = order.getId();
         response.userId = order.getUserId();
+        response.userName = userClient.getUserById(order.getUserId()).getEmail();
         response.orderDate = order.getOrderDate();
         response.totalPrice = order.getTotalPrice();
 
@@ -89,6 +90,17 @@ public class OrderService {
 
     public List<OrderResponse> getOrders() {
         List<Order> orders = orderRepository.findAll();
+        List<OrderResponse> responses = new ArrayList<>();
+
+        for (Order order : orders) {
+            responses.add(buildOrderResponse(order));
+        }
+
+        return responses;
+    }
+
+    public List<OrderResponse> getCustomerOrders(Long userId) {
+        List<Order> orders = orderRepository.findAllByUserId(userId);
         List<OrderResponse> responses = new ArrayList<>();
 
         for (Order order : orders) {

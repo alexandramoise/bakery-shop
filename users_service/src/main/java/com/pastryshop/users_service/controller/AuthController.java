@@ -5,9 +5,12 @@ import com.pastryshop.users_service.model.User;
 import com.pastryshop.users_service.service.UserService;
 import com.pastryshop.users_service.security.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.*;
 import org.springframework.security.core.userdetails.*;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -18,26 +21,39 @@ public class AuthController {
     @Autowired private UserDetailsService userDetailsService;
 
     @PostMapping("/register")
-    public String register(@RequestBody RegisterRequest user) {
+    public ResponseEntity<String> register(@RequestBody RegisterRequest user) {
         userService.register(user);
-        return "Utilizator înregistrat cu succes!";
+        return ResponseEntity.ok().body("Utilizator înregistrat cu succes!");
     }
 
     @PostMapping("/add-admin")
-    public String addAdmin(@RequestBody RegisterRequest user) {
+    public ResponseEntity<String> addAdmin(@RequestBody RegisterRequest user) {
         userService.addAdmin(user);
-        return "Admin înregistrat cu succes!";
+        return ResponseEntity.ok().body("Admin înregistrat cu succes!");
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody User user) {
-        authManager.authenticate(new UsernamePasswordAuthenticationToken(
-                user.getUsername(), user.getPassword()));
-
-        System.out.println("LOGIN: " + user.getUsername());
+    public Map<String, String> login(@RequestBody User user) {
+        authManager.authenticate(
+                new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword())
+        );
 
         UserDetails userDetails = userDetailsService.loadUserByUsername(user.getUsername());
-        return jwtUtil.generateToken(userDetails);
+        String token = jwtUtil.generateToken(userDetails);
+
+        return Map.of("token", token);
+    }
+
+    @GetMapping("/get-role")
+    public ResponseEntity<String> getRole(@RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.replace("Bearer ", "");
+        return ResponseEntity.ok().body(userService.getUserRole(jwtUtil.extractUsername(token)));
+    }
+
+    @GetMapping("/user-id")
+    public ResponseEntity<Long> getUserId(@RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.replace("Bearer ", "");
+        return ResponseEntity.ok().body(userService.getUserId(jwtUtil.extractUsername(token)));
     }
 }
 

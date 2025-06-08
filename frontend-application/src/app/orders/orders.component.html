@@ -1,0 +1,36 @@
+<app-navbar (userIdChanged)="onUserIdChange($event)" (roleChanged)="onRoleChange($event)"></app-navbar>
+
+<div class="orders-container">
+  <h2>Lista Comenzilor</h2>
+
+  <div *ngIf="orders().length === 0" class="empty-state">
+    <p>Nu există comenzi disponibile.</p>
+  </div>
+
+  <div *ngIf="orders().length > 0" class="orders-list">
+    <table>
+      <thead>
+      <tr>
+        <th>Nr comandă</th>
+        <th>Client</th>
+        <th>Data</th>
+        <th>Produse</th>
+        <th>Total</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let order of orders(); let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ order.userName || '—' }}</td>
+        <td>{{ order.orderDate | date:'medium' }}</td>
+        <td>
+          @for(prod of order.items; track prod) {
+            <p> {{prod.productName}} - {{prod.quantity}} buc </p>
+          }
+        </td>
+        <td>{{ order.totalPrice}} RON </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

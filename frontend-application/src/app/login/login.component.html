@@ -1,0 +1,33 @@
+<div class="login-container">
+  <h2>Autentificare</h2>
+  <form #loginForm="ngForm" (ngSubmit)="login()">
+    <input type="text" placeholder="Username" [(ngModel)]="username" name="username"
+           required #usernameController="ngModel"/>
+    @if(loginForm.submitted && usernameController.errors) {
+      <div class="error"> Nu ați completat câmpul pentru username </div>
+    }
+
+    <div style="position: relative;">
+      <input [type]="passwordVisible ? 'text' : 'password'" placeholder="Parolă" [(ngModel)]="password" name="password"
+             required #passwordController="ngModel"
+             style="padding-right: 40px;" />
+
+      <span class="toggle-password" (click)="togglePasswordVisibility()">
+        <i [class]="passwordVisible ? 'fa fa-eye-slash' : 'fa fa-eye'"></i>
+      </span>
+    </div>
+
+
+    @if(loginForm.submitted && passwordController.errors) {
+      <div class="error"> Nu ați completat câmpul pentru parolă </div>
+    }
+
+    <p> Nu aveți un cont? <span style="color: purple; font-weight: bold;" (click)="redirectToRegister()"> Înregistrați-vă acum </span> </p>
+
+    <button type="submit">Login</button>
+
+    @if(error) {
+      <p class="error"> {{error}} </p>
+    }
+  </form>
+</div>

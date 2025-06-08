@@ -1,0 +1,72 @@
+.login-container {
+  width: 300px;
+  margin: 80px auto;
+  padding: 25px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fdfdfd;
+}
+
+.login-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  padding-right: 40px; /* pentru iconita de ochi */
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+  font-size: 18px;
+  user-select: none;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+}
+
+button:hover {
+  background-color: #0b7dda;
+}
+
+.error {
+  color: red;
+  margin: 10px 0 0 0;
+  font-size: 13px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.success {
+  color: green;
+  margin: 10px 0 0 0;
+  font-size: 14px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}

@@ -1,0 +1,31 @@
+<app-navbar (userIdChanged)="onUserIdChange($event)"></app-navbar>
+
+<div class="cart-container">
+  <h2>Coșul de cumpărături</h2>
+
+  <div *ngIf="items().length > 0; else emptyCart">
+    <div *ngFor="let item of items()" class="cart-item">
+      <div>{{ item.productName }}</div>
+      <div>
+        <button (click)="decrease(item.productId)">−</button>
+        {{ item.quantity }}
+        <button (click)="increase(item.productId)">+</button>
+      </div>
+      <div>{{ item.price }} RON / buc</div>
+      <div>{{ item.price * item.quantity | number: '1.2-2' }} RON</div>
+      <button (click)="remove(item.productId)">Șterge</button>
+    </div>
+
+    <h3>Total: {{ total() | number: '1.2-2' }} RON</h3>
+
+    <button (click)="clearCart()">Golește coșul</button>
+
+    <div class="cart-actions">
+      <button class="finalize-btn" (click)="placeOrder()">Plasați comanda</button>
+    </div>
+  </div>
+
+  <ng-template #emptyCart>
+    <p>Coșul este gol.</p>
+  </ng-template>
+</div>
