@@ -1,0 +1,80 @@
+.product-form {
+  max-width: 400px;
+  margin: 40px auto; /* centru orizontal + spațiu sus */
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.product-form form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* spațiu între elemente */
+}
+
+.product-form label {
+  font-weight: 600;
+  margin-bottom: 4px;
+  align-self: flex-start; /* să nu fie centrate label-urile */
+}
+
+.product-form input,
+.product-form textarea {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.product-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.product-form button {
+  width: 100%;
+  padding: 12px;
+  font-size: 1.1rem;
+  background-color: purple;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  align-self: center;
+}
+
+.product-form button:hover {
+  background-color: #670b8e;
+}
+
+.product-form button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #d9534f;
+  font-size: 0.9rem;
+  align-self: flex-start;
+}
+
+.error-message {
+  margin-top: 12px;
+  color: #d9534f;
+  font-weight: 600;
+}
+
+.loading {
+  margin-top: 12px;
+  font-style: italic;
+  color: #555;
+}

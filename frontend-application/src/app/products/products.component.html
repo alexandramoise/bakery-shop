@@ -1,5 +1,9 @@
 <app-navbar (roleChanged)="onRoleChange($event)"></app-navbar>
 
+@if(userRole == 'ADMIN') {
+  <button class="create-product-button" (click)="redirectToAddProduct()"> Adaugă produs nou </button>
+}
+
 <div class="products-grid">
   @for (product of products(); track product.id) {
     <app-product-card

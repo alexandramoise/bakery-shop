@@ -1,4 +1,4 @@
-import {Component, effect, inject, signal} from '@angular/core';
+import {Component, computed, effect, inject, signal} from '@angular/core';
 import {NavbarComponent} from "../navbar/navbar.component";
 import {Order} from '../model/Order';
 import {catchError, of, tap} from 'rxjs';
@@ -67,4 +67,34 @@ export class OrdersComponent {
       return () => subscription.unsubscribe();
     });
   }
+
+  currentPage = signal(1);
+  pageSize = 4;
+
+  sortedOrders = computed(() =>
+    [...this.orders()].sort((a, b) => new Date(b.orderDate).getTime() - new Date(a.orderDate).getTime())
+  );
+
+  visibleOrders = computed(() => {
+    const start = (this.currentPage() - 1) * this.pageSize;
+    const end = start + this.pageSize;
+    return this.sortedOrders().slice(start, end);
+  });
+
+  totalPages = computed(() => {
+    return Math.ceil(this.orders().length / this.pageSize);
+  });
+
+  nextPage() {
+    if (this.currentPage() < this.totalPages()) {
+      this.currentPage.set(this.currentPage() + 1);
+    }
+  }
+
+  prevPage() {
+    if (this.currentPage() > 1) {
+      this.currentPage.set(this.currentPage() - 1);
+    }
+  }
+
 }

@@ -26,14 +26,14 @@ input {
 button {
   width: 100%;
   padding: 10px;
-  background-color: #2196f3;
+  background-color: purple;
   color: white;
   border: none;
   cursor: pointer;
 }
 
 button:hover {
-  background-color: #0b7dda;
+  background-color: #670b8e;
 }
 
 .error {

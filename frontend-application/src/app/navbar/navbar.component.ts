@@ -39,12 +39,17 @@ export class NavbarComponent {
   }
 
   logout(): void {
+    localStorage.clear();
+    sessionStorage.clear();
+
     this.authService.setRole(null);
     this.role = null;
     this.roleChanged.emit(this.role);
 
     this.userId = null;
     this.userIdChanged.emit(this.userId);
+
+    this.router.navigate(['/products']);
   }
 
   redirectToLogin() {

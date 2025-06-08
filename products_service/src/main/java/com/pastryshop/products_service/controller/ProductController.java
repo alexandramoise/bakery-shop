@@ -1,6 +1,7 @@
 package com.pastryshop.products_service.controller;
 
-import com.pastryshop.products_service.dto.ProductDTO;
+import com.pastryshop.products_service.dto.ProductRequestDTO;
+import com.pastryshop.products_service.dto.ProductResponseDTO;
 import com.pastryshop.products_service.model.Product;
 import com.pastryshop.products_service.service.ProductService;
 import org.springframework.http.ResponseEntity;
@@ -25,8 +26,8 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductDTO> getProductById(@PathVariable Long id) {
-        ProductDTO product = productService.findById(id).get();
+    public ResponseEntity<ProductResponseDTO> getProductById(@PathVariable Long id) {
+        ProductResponseDTO product = productService.findById(id).get();
         if (product == null) {
             return ResponseEntity.notFound().build();
         }
@@ -34,12 +35,13 @@ public class ProductController {
     }
 
     @PostMapping
-    public Product createProduct(@RequestBody Product product) {
-        return productService.saveProduct(product);
+    public ResponseEntity<Product> createProduct(@RequestBody ProductRequestDTO product) {
+        Product prod = productService.addProduct(product);
+        return ResponseEntity.ok(prod);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
+    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody ProductRequestDTO product) {
         try {
             Product updated = productService.updateProduct(id, product);
             return ResponseEntity.ok(updated);

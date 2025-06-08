@@ -30,6 +30,30 @@ h2 {
   background-color: #f3f3f3;
 }
 
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pagination-controls button {
+  padding: 0.5rem 1rem;
+  border: none;
+  background-color: purple;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.pagination-controls button:disabled {
+  background-color: #cccccc;
+  color: black;
+  cursor: not-allowed;
+}
+
+
 @media (max-width: 768px) {
   .orders-list table,
   .orders-list thead,

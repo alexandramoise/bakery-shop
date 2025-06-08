@@ -28,10 +28,6 @@ export class AuthService {
     return this.http.post(`${this.baseUrl}/register`, data, { responseType: 'text' });
   }
 
-  logout(): void {
-    localStorage.removeItem('token');
-  }
-
   getToken(): string | null {
     return localStorage.getItem('token');
   }

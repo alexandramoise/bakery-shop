@@ -39,7 +39,7 @@ export class LoginComponent {
         }
       });
     } else {
-      this.error = "Completează toate câmpurile.";
+      this.error = "Completați toate câmpurile.";
     }
   }
 

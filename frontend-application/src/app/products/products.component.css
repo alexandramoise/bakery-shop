@@ -6,3 +6,22 @@
   max-width: 1200px;
   margin: 0 auto;
 }
+
+.create-product-button {
+  display: block;
+  margin: 20px 0;
+  margin-left: auto;
+  padding: 10px 20px;
+  background-color: purple;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.create-product-button:hover {
+  background-color: #670b8e;
+}
+

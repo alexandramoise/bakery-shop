@@ -3,11 +3,11 @@
 <div class="orders-container">
   <h2>Lista Comenzilor</h2>
 
-  <div *ngIf="orders().length === 0" class="empty-state">
-    <p>Nu există comenzi disponibile.</p>
+  <div *ngIf="visibleOrders().length === 0" class="empty-state">
+    <p>Nu s-au găsit comenzi.</p>
   </div>
 
-  <div *ngIf="orders().length > 0" class="orders-list">
+  <div *ngIf="visibleOrders().length > 0" class="orders-list">
     <table>
       <thead>
       <tr>
@@ -19,18 +19,25 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let order of orders(); let i = index">
-        <td>{{ i + 1 }}</td>
+      <tr *ngFor="let order of visibleOrders(); let i = index">
+        <td>{{ (currentPage() - 1) * pageSize + i + 1 }}</td>
         <td>{{ order.userName || '—' }}</td>
         <td>{{ order.orderDate | date:'medium' }}</td>
         <td>
-          @for(prod of order.items; track prod) {
-            <p> {{prod.productName}} - {{prod.quantity}} buc </p>
+          @for (prod of order.items; track prod) {
+            <p>{{ prod.productName }} - {{ prod.quantity }} buc</p>
           }
         </td>
-        <td>{{ order.totalPrice}} RON </td>
+        <td>{{ order.totalPrice }} RON</td>
       </tr>
       </tbody>
     </table>
+
+    <!-- 🔽 Paginare -->
+    <div class="pagination-controls">
+      <button (click)="prevPage()" [disabled]="currentPage() === 1">« Înapoi</button>
+      <span>Pagina {{ currentPage() }} / {{ totalPages() }}</span>
+      <button (click)="nextPage()" [disabled]="currentPage() === totalPages()">Înainte »</button>
+    </div>
   </div>
 </div>

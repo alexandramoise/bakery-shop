@@ -12,4 +12,8 @@
     </div>
     <button [disabled]="quantity() === 0" (click)="addToCart()">Adaugă în coș</button>
   }
+
+  @if(userRole?.toLowerCase() === 'admin') {
+    <button (click)="redirectToEditProduct(product.id)"> <i class="fa-regular fa-pen-to-square"></i> </button>
+  }
 </div>

@@ -1,0 +1,57 @@
+<app-navbar (roleChanged)="onRoleChange($event)"> </app-navbar>
+
+@if(roleSignal() == 'ADMIN') {
+<div class="product-form">
+  <h2>{{ productId ? 'Editare Produs' : 'Adaugă Produs' }}</h2>
+
+  <form #productForm="ngForm" (ngSubmit)="onSubmit(productForm)" novalidate>
+
+    <label for="name">Nume:</label>
+    <input
+      id="name"
+      name="name"
+      type="text"
+      required
+      minlength="3"
+      [ngModel]="name()"
+      (ngModelChange)="name.set($event)"
+      #nameController="ngModel" />
+    <div *ngIf="nameController.invalid && (nameController.dirty || nameController.touched)" class="error">
+      <small *ngIf="nameController.errors?.['required']">Numele este obligatoriu.</small>
+      <small *ngIf="nameController.errors?.['minlength']">Numele trebuie să aibă cel puțin 3 caractere.</small>
+    </div>
+
+    <label for="description">Descriere:</label>
+    <textarea
+      id="description"
+      name="description"
+      [ngModel]="description()"
+      (ngModelChange)="description.set($event)">
+    </textarea>
+
+    <label for="price">Preț:</label>
+    <input
+      id="price"
+      name="price"
+      type="number"
+      required
+      min="0"
+      step="0.01"
+      [ngModel]="price()"
+      (ngModelChange)="price.set($event)"
+      #priceController="ngModel" />
+    <div *ngIf="priceController.invalid && (priceController.dirty || priceController.touched)" class="error">
+      <small *ngIf="priceController.errors?.['required']">Prețul este obligatoriu.</small>
+      <small *ngIf="priceController.errors?.['min']">Prețul trebuie să fie pozitiv.</small>
+    </div>
+
+    <button type="submit" [disabled]="productForm.invalid || loading()">Salvează</button>
+
+    <div *ngIf="error()" class="error-message">{{ error() }}</div>
+    <div *ngIf="loading()" class="loading">Se încarcă...</div>
+
+  </form>
+</div>
+} @else {
+  <h3> Acces interzis </h3>
+}

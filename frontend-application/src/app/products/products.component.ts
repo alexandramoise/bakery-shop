@@ -5,6 +5,7 @@ import {ProductService} from '../product-service/product.service';
 import {HttpHeaders} from '@angular/common/http';
 import {catchError, of, tap} from 'rxjs';
 import {ProductCardComponent} from '../product-card/product-card.component';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-products',
@@ -17,6 +18,7 @@ import {ProductCardComponent} from '../product-card/product-card.component';
 })
 export class ProductsComponent {
   productService = inject(ProductService);
+  router = inject(Router);
 
   userRole: string | null = null;
   products = signal<Product[]>([]);
@@ -36,5 +38,9 @@ export class ProductsComponent {
         })
       )
       .subscribe(products => this.products.set(products));
+  }
+
+  redirectToAddProduct() {
+    this.router.navigate(['/products/add-product']);
   }
 }

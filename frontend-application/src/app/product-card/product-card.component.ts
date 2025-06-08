@@ -59,4 +59,8 @@ export class ProductCardComponent {
       return 'assets/images/default.jpg';
     }
   });
+
+  redirectToEditProduct(id: number) {
+    this.router.navigate(['/products/edit-product', id]);
+  }
 }

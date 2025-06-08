@@ -1,6 +1,7 @@
 package com.pastryshop.products_service.service;
 
-import com.pastryshop.products_service.dto.ProductDTO;
+import com.pastryshop.products_service.dto.ProductRequestDTO;
+import com.pastryshop.products_service.dto.ProductResponseDTO;
 import com.pastryshop.products_service.model.Product;
 import com.pastryshop.products_service.repository.ProductRepository;
 import org.springframework.stereotype.Service;
@@ -21,10 +22,10 @@ public class ProductService {
         return productRepository.findAll();
     }
 
-    public Optional<ProductDTO> findById(Long id) {
+    public Optional<ProductResponseDTO> findById(Long id) {
         Optional<Product> product =  productRepository.findById(id);
         if(product.isPresent()) {
-            ProductDTO productDTO = new ProductDTO();
+            ProductResponseDTO productDTO = new ProductResponseDTO();
             productDTO.setId(product.get().getId());
             productDTO.setName(product.get().getName());
             productDTO.setPrice(product.get().getPrice());
@@ -35,15 +36,20 @@ public class ProductService {
         }
     }
 
-    public Product saveProduct(Product product) {
-        return productRepository.save(product);
+    public Product addProduct(ProductRequestDTO productDTO) {
+        Product product = new Product();
+        product.setName(productDTO.getName());
+        product.setPrice(productDTO.getPrice());
+        product.setDescription(productDTO.getDescription());
+        Product saved =  productRepository.save(product);
+        return saved;
     }
 
     public void deleteProduct(Long id) {
         productRepository.deleteById(id);
     }
 
-    public Product updateProduct(Long id, Product newProductData) {
+    public Product updateProduct(Long id, ProductRequestDTO newProductData) {
         return productRepository.findById(id)
                 .map(product -> {
                     product.setName(newProductData.getName());
