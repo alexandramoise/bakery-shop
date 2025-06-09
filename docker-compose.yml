@@ -1,0 +1,112 @@
+version: '3.8'
+
+networks:
+  backend:
+
+volumes:
+  users_data:
+  products_data:
+  orders_data:
+
+services:
+  # DATABASES
+
+  users-db:
+    image: postgres:15
+    container_name: users-db
+    environment:
+      POSTGRES_DB: users
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgresql
+    ports:
+      - "5432:5432"
+    volumes:
+      - users_data:/var/lib/postgresql/data
+    networks:
+      - backend
+
+  products-db:
+    image: postgres:15
+    container_name: products-db
+    environment:
+      POSTGRES_DB: products
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgresql
+    ports:
+      - "5433:5432"
+    volumes:
+      - products_data:/var/lib/postgresql/data
+    networks:
+      - backend
+
+  orders-db:
+    image: postgres:15
+    container_name: orders-db
+    environment:
+      POSTGRES_DB: orders
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgresql
+    ports:
+      - "5434:5432"
+    volumes:
+      - orders_data:/var/lib/postgresql/data
+    networks:
+      - backend
+
+  # MICROSERVICES
+
+  users-service:
+    image: users-service:latest
+    container_name: users-service
+    depends_on:
+      - users-db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://users-db:5432/users
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgresql
+    ports:
+      - "8080:8080"
+    networks:
+      - backend
+
+  products-service:
+    image: products-service:latest
+    container_name: products-service
+    depends_on:
+      - products-db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://products-db:5432/products
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgresql
+    ports:
+      - "8081:8081"
+    networks:
+      - backend
+
+  orders-service:
+    image: orders-service:latest
+    container_name: orders-service
+    depends_on:
+      - orders-db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://orders-db:5432/orders
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgresql
+    ports:
+      - "8082:8082"
+    networks:
+      - backend
+
+  # API GATEWAY
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    depends_on:
+      - users-service
+      - products-service
+      - orders-service
+    ports:
+      - "8088:8080"
+    networks:
+      - backend

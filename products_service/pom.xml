@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.pastryshop</groupId>
-    <artifactId>users_service</artifactId>
+    <artifactId>product_service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>users_service</name>
     <description>users_service</description>
